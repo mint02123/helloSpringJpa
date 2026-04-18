@@ -120,5 +120,11 @@
         </tbody>
     </table>
 
+    <p>
+        실습 수행 일시:
+        <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd HH:mm:ss')}"></span>
+        | 학번: 2191014
+        | 성명: 민재영
+    </p>
 </body>
 </html>
