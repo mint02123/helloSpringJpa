@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>카테고리 등록</title>
+</head>
+<body>
+<h1>카테고리 등록</h1>
+
+<form th:action="@{/categories/create}" th:object="${categoryForm}" method="post">
+    <div>
+        <label for="name">카테고리명</label>
+        <input type="text" id="name" th:field="*{name}" placeholder="카테고리 이름 입력">
+        <span th:errors="*{name}" style="color:red;"></span>
+    </div>
+    <div style="margin-top:10px;">
+        <button type="submit">등록</button>
+    </div>
+</form>
+
+<p>
+    <a th:href="@{/categories}">카테고리 목록으로 돌아가기</a>
+</p>
+
+<p>
+    실습 수행 일시:
+    <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd HH:mm:ss')}"></span>
+    | 학번: 2191014
+    | 성명: 민재영
+</p>
+</body>
+</html>
